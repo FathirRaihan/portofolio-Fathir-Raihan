@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Portofolio Pribadi</title>
+  <meta name="description"
+    content="Portofolio resmi dan profil profesional Web Developer dengan keahlian mendalam pada HTML5, CSS3, dan implementasi JavaScript interaktif. Siap untuk posisi Full-time atau Magang.">
+  <meta name="author" content="Fathir Raihan">
+  <meta name="keywords" content="web developer, portofolio, frontend developer, html css, javascript, lamaran kerja">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=MedievalSharp&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="scene" aria-hidden="true"></div>
+
+  <!-- Layar Loading -->
+  <div class="title-screen" id="title-screen" role="dialog" aria-modal="true" aria-labelledby="title-name">
+    <div class="title-box">
+      <h1 id="title-name">Loading</h1>
+      <div class="title-load" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+
+  <!-- Tagline -->
+  <div class="menu-screen" id="menu-screen">
+    <div class="menu-inner">
+      <header class="menu-brand">
+        <h1 class="menu-title">Portofolio</h1>
+        <p class="menu-tagline">Mahasiswa Sistem Informasi</p>
+      </header>
+
+      <!-- 4 tombol menu awal -->
+      <nav class="menu-grid" aria-label="Menu Utama">
+        <button type="button" class="menu-btn" data-go="jejak-pendidikan"><span class="ml">Jejak Pendidikan</span><small>Riwayat sekolah &amp; prestasi</small></button>
+        <button type="button" class="menu-btn" data-go="pengalaman"><span class="ml">Pengalaman</span><small>Keahlian &amp; Karya Website</small></button>
+        <button type="button" class="menu-btn" data-go="materi"><span class="ml">Materi</span><small>Catatan Partisi</small></button>
+        <button type="button" class="menu-btn" data-go="kontak"><span class="ml">Kontak Saya</span><small>Instagram · TikTok · GitHub · WA</small></button>
+      </nav>
+
+      <!-- Tentang Saya -->
+      <section class="menu-about" id="tentang-saya" aria-label="Tentang Saya">
+        
+        <div class="hero-content">
+          <h2 class="hero-title">
+            Halo semuanya!<span class="highlight-text">Saya Fathir Raihan</span>
+          </h2>
+          <p class="hero-role">Web Programmer</p>
+
+          <div class="hero-bio">
+            <p>Saya mahasiswa baru jurusan Sistem Informasi di Universitas Tanjungpura, lulusan MAN 2 Pontianak, dengan ketertarikan untuk berkarier di bidang IT.</p>
+            <p>Saya memiliki hobi berolahraga, mendengarkan musik, dan bermain game. Saya juga punya sedikit bakat dalam coding, yaitu membuat website sederhana, dan ingin terus mengembangkannya hingga menjadi web developer yang andal.</p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#kontak" class="btn btn-primary" id="btn-hero-contact">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Media Kerja Sama</span>
+            </a>
+
+            <a href="#pengalaman" class="btn btn-secondary" id="btn-hero-projects">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Lihat Pengalaman</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-wrapper">
+            <div class="avatar-frame">
+              <img src="assets/profil.jpg" alt="Foto Fathir Raihan" class="avatar-image" id="profile-avatar">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Bar Navigasi -->
+  <header class="site-header" id="header" inert>
+    <button type="button" class="btn btn-sm nav-back" data-go="">◀ Menu</button>
+    <nav class="topic-nav" aria-label="Navigasi Topik">
+      <button type="button" class="nav-link" data-go="jejak-pendidikan">Jejak Pendidikan</button>
+      <button type="button" class="nav-link" data-go="pengalaman">Pengalaman</button>
+      <button type="button" class="nav-link" data-go="materi">Materi</button>
+      <button type="button" class="nav-link" data-go="kontak">Kontak Saya</button>
+    </nav>
+  </header>
+
+  <!-- Mode gelap atau terang -->
+  <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="true"
+    aria-label="Mode gelap" title="Ganti tema terang/gelap">
+    <span class="ts-knob" aria-hidden="true"></span>
+    <svg class="ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+    <svg class="ts-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+  </button>
+
+  <main id="main-content">
+    <!-- Navigasi Pengalaman -->
+    <section class="section experience-section" id="pengalaman">
+      <div class="container">
+
+        <div class="section-header text-center">
+          <span class="section-tag">Kompetensi & Portofolio </span>
+          <h2 class="section-title">Pengalaman Web Programming</h2>
+          <p class="section-subtitle">
+            Saya mampu membuat website yang masih dasar dengan HTML dan CSS saja, untuk Javascript masih
+            diperlukan pembelajaran yang lebih lanjut.
+          </p>
+        </div>
+
+        <div class="skills-breakdown-grid">
+
+          <div class="skill-category-card">
+            <div class="card-icon-badge html-badge">
+              <span>&lt;/&gt;</span>
+            </div>
+            <div class="card-title-group">
+              <h3>HTML</h3>
+              <span class="card-level complete-level">Penguasaan Penuh (100%)</span>
+            </div>
+            <p class="card-description">
+              Mampu membuat kerangka website dengan baik.
+            </p>
+            <ul class="skill-checklist">
+              <li>Paham Struktur Semantik (header, nav, main, article, section, footer)</li>
+              <li>Paham Fungsi Elemen-Elemen yang umum pada HTML</li>
+              <li>Mengerti cara menggunakan atribut</li>
+            </ul>
+          </div>
+
+          <div class="skill-category-card">
+            <div class="card-icon-badge css-badge">
+              <span>{ }</span>
+            </div>
+            <div class="card-title-group">
+              <h3>CSS</h3>
+              <span class="card-level complete-level">Penguasaan Penuh (100%)</span>
+            </div>
+            <p class="card-description">
+              Mampu membuat design dasar untuk menghiasi HTML dengan level yang cukup baik tanpa bantuan framework.
+            </p>
+            <ul class="skill-checklist">
+              <li>Paham cara memanggil CSS ke HTML</li>
+              <li>Mengerti cara agar membuat layar responsif di device manapun</li>
+              <li>Mampu membuat flexbox dengan baik</li>
+            </ul>
+          </div>
+
+          <div class="skill-category-card">
+            <div class="card-icon-badge js-badge">
+              <span>JS</span>
+            </div>
+            <div class="card-title-group">
+              <h3>JavaScript</h3>
+              <span class="card-level foundational-level">Penguasaan Dasar (20%)</span>
+            </div>
+            <p class="card-description">
+              Masih baru mendalami JavaScript, level yang dikuasai masih dasar.
+            </p>
+            <ul class="skill-checklist">
+              <li>Memahami posisi expression dan statement dalam JS</li>
+              <li>Tahu cara menjalankan JS melalui console.log()</li>
+              <li>Paham posisi-posisi tipe data</li>
+              <li>Memahami Paramater dan Argument</li>
+              <li>Tahu cara menggunakan function</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="projects-wrapper">
+          <div class="projects-filter-bar">
+            <h3 class="filter-title">Karya Website</h3>
+          </div>
+
+          <div class="projects-grid" id="projects-grid">
+
+            <article class="project-card" data-category="html-css">
+              <div class="project-thumbnail-wrapper">
+                <img src="assets/Karya_2.png" alt="Karya Website: halaman informasi hewan Komodo" data-caption="Karya Website: halaman informasi hewan Komodo (HTML dan CSS)" class="project-img" loading="lazy">
+              </div>
+              <div class="project-content">
+                <h4 class="project-title">Membuat Website dengan HTML dan CSS saja</h4>
+                <p class="project-summary">
+                  Saya membuat website ini menggunakan HTML dan CSS saja, tanpa bantuan framework dan JavaScript,
+                  berisi deskripsi hewan reptil komodo.
+                </p>
+                <div class="project-details">
+                  <div class="detail-row"><span>100% Murni CSS, Tanpa Framework, Penggunaan AI 10% saja</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  Navigasi Perjalanan pendidikan dan prestasi -->
+    <section class="section" id="jejak-pendidikan">
+      <div class="container">
+        <div class="timeline-container">
+          <h3 class="timeline-heading text-center">Riwayat Pendidikan</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2026 - Sekarang</div>
+              <div class="timeline-content">
+                <h4>Berkuliah di Universitas Tanjungpura</h4>
+                <p class="timeline-company">Jurusan Sistem Informasi</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2023 - 2026</div>
+              <div class="timeline-content">
+                <h4>Bersekolah dan Lulus di MAN 2 Pontianak</h4>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2020 - 2023</div>
+              <div class="timeline-content">
+                <h4>Bersekolah dan Lulus di  MTs 1 Pontianak</h4>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2014 - 2020</div>
+              <div class="timeline-content">
+                <h4>Bersekolah dan Lulus di SDN 31 Pontianak</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prestasi: foto persegi panjang (16:9) di atas, teks di bawah.
+             Ganti <span> di dalam .prestasi-foto dengan: <img src="assets/prestasi-1.jpg" alt="Foto prestasi" loading="lazy">
+             Setelah diganti, foto otomatis bisa diklik untuk diperbesar. -->
+        <div class="prestasi">
+          <h3 class="timeline-heading text-center">Prestasi</h3>
+          <div class="prestasi-grid">
+            <article class="prestasi-card panel">
+              <figure class="prestasi-foto">
+                  <img src="assets/prestasi-1.jpg" alt="Prestasi Dalam Organisasi Paskibra" loading="lazy">
+              </figure>
+              <div class="prestasi-teks">
+                <span class="prestasi-meta">Tingkat Daerah/Provinsi · 2026</span>
+                <h4>Juara Harapan 3 di Ksatria Competition 2026 Vol.3</h4>
+                <p>Saya memiliki pengalaman di Organisasi Paskibra saat masa SMA dan mengikuti event lomba bernama "Ksatria Competition 2026 Vol.3"
+                   tingkat Daerah yang berlokasi di MAN 1 Pontianak dan memenangkan piala Harapan 3.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigasi Whatsapp -->
+    <section class="section contact-section" id="kontak">
+      <div class="container">
+
+        <div class="section-header text-center">
+          <span class="section-tag">Kontak</span>
+          <h2 class="section-title">Media Bekerja Sama</h2>
+        </div>
+
+        <div class="contact-channels-grid">
+
+          <div class="channel-card github-channel" id="channel-github">
+            <div class="channel-header">
+              <div class="channel-icon-circle github-circle">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z">
+                  </path>
+                </svg>
+              </div>
+              <div class="channel-title-meta">
+                <h3 class="channel-name">Profil Github</h3>
+              </div>
+            </div>
+
+            <p class="channel-description">
+              Berikut adalah link profil github saya.
+            </p>
+
+            <div class="channel-actions">
+              <a href="https://github.com/FathirRaihan" target="_blank" rel="noopener noreferrer"
+                class="btn btn-github btn-block" id="btn-go-github">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z">
+                  </path>
+                </svg>
+                <span>Buka Profil GitHub ↗</span>
+              </a>
+              <button type="button" class="btn btn-ghost btn-copy" data-copy="https://github.com/FathirRaihan"
+                id="btn-copy-github">
+                Salin Tautan Profil
+              </button>
+            </div>
+          </div>
+
+          <div class="channel-card whatsapp-channel" id="channel-whatsapp">
+            <div class="channel-header">
+              <div class="channel-icon-circle whatsapp-circle">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                  <path
+                    d="M12.031 2C6.495 2 2 6.502 2 12.046c0 1.97.57 3.81 1.558 5.372L2 22l4.75-1.517c1.51.87 3.25 1.378 5.281 1.378 5.536 0 10.031-4.502 10.031-10.046C22.062 6.502 17.567 2 12.031 2zm5.82 14.288c-.244.686-1.418 1.31-1.956 1.394-.539.083-1.242.119-2.008-.124-.467-.149-1.07-.35-1.849-.687-3.262-1.415-5.385-4.71-5.549-4.928-.163-.218-1.328-1.766-1.328-3.37 0-1.603.839-2.392 1.137-2.72.298-.328.652-.41.87-.41.218 0 .436.002.628.012.203.01.474-.078.742.565.275.66.936 2.285 1.018 2.45.082.164.137.355.027.574-.11.218-.164.355-.328.547-.164.191-.345.426-.492.573-.164.164-.336.342-.144.671.191.328.85 1.404 1.821 2.27 1.252 1.116 2.308 1.462 2.636 1.626.328.164.519.137.71-.082.192-.218.82-1.066 1.038-1.43.218-.364.437-.3.737-.191.3.109 1.91.901 2.238 1.065.328.164.546.245.628.382.082.137.082.793-.162 1.479z" />
+                </svg>
+              </div>
+              <div class="channel-title-meta">
+                <h3 class="channel-name">WhatsApp</h3>
+              </div>
+            </div>
+
+            <p class="channel-description">
+              Hubungi saya melalui media WhatsApp dengan link dibawah ini, dan salin nomor yang sudah disediakan.
+            </p>
+
+            <div class="channel-actions">
+              <a href="https://wa.me/629531041639" target="_blank" rel="noopener noreferrer"
+                class="btn btn-whatsapp btn-block" id="btn-go-whatsapp">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path
+                    d="M12.031 2C6.495 2 2 6.502 2 12.046c0 1.97.57 3.81 1.558 5.372L2 22l4.75-1.517c1.51.87 3.25 1.378 5.281 1.378 5.536 0 10.031-4.502 10.031-10.046C22.062 6.502 17.567 2 12.031 2zm5.82 14.288c-.244.686-1.418 1.31-1.956 1.394-.539.083-1.242.119-2.008-.124-.467-.149-1.07-.35-1.849-.687-3.262-1.415-5.385-4.71-5.549-4.928-.163-.218-1.328-1.766-1.328-3.37 0-1.603.839-2.392 1.137-2.72.298-.328.652-.41.87-.41.218 0 .436.002.628.012.203.01.474-.078.742.565.275.66.936 2.285 1.018 2.45.082.164.137.355.027.574-.11.218-.164.355-.328.547-.164.191-.345.426-.492.573-.164.164-.336.342-.144.671.191.328.85 1.404 1.821 2.27 1.252 1.116 2.308 1.462 2.636 1.626.328.164.519.137.71-.082.192-.218.82-1.066 1.038-1.43.218-.364.437-.3.737-.191.3.109 1.91.901 2.238 1.065.328.164.546.245.628.382.082.137.082.793-.162 1.479z" />
+                </svg>
+                <span>Buka Chat WhatsApp ↗</span>
+              </a>
+              <button type="button" class="btn btn-ghost btn-copy" data-copy="+629531041639" id="btn-copy-phone">
+                Salin Nomor WhatsApp (+629531041639)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-channels" id="social-channels">
+          <span class="social-label">Media Sosial :</span>
+          <div class="social-cards-grid">
+
+            <a href="https://instagram.com/tirrhan_" target="_blank" rel="noopener noreferrer"
+              class="social-card instagram-card" id="card-instagram">
+              <div class="social-card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div class="social-card-info">
+                <span class="social-platform">Instagram</span>
+                <span class="social-handle">@tirrhan_</span>
+              </div>
+              <span class="social-badge">Lihat ↗</span>
+            </a>
+
+            <a href="https://tiktok.com/@tirn10_" target="_blank" rel="noopener noreferrer"
+              class="social-card tiktok-card" id="card-tiktok">
+              <div class="social-card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path
+                    d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.96-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 2.89 3.5 2.74 1.45-.07 2.76-1.09 3.09-2.5.09-.43.12-.88.12-1.33V.02h-.32z" />
+                </svg>
+              </div>
+              <div class="social-card-info">
+                <span class="social-platform">TikTok</span>
+                <span class="social-handle">@tirn10</span>
+              </div>
+              <span class="social-badge">Lihat ↗</span>
+            </a>
+
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p class="footer-title">&copy;Fathir Raihan Portofolio Pribadi - IT Club</p>
+          <p class="footer-year">2026</p>
+        </footer>
+
+      </div>
+    </section>
+
+    <!-- Navigasi Materi  -->
+    <section class="section" id="materi">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Catatan Partisi</span>
+          <h2 class="section-title">Materi</h2>
+        </div>
+
+        <div class="materi-switch" id="materi-switch" role="tablist" aria-label="Kelompok materi" data-active="0">
+          <span class="ms-knob" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tab-materi-a" aria-controls="panel-materi-a" aria-selected="true">Partisi 1</button>
+          <button type="button" role="tab" id="tab-materi-b" aria-controls="panel-materi-b" aria-selected="false" tabindex="-1">Partisi 2</button>
+        </div>
+
+        <div class="materi-stage">
+          <div class="materi-panel" id="panel-materi-a" role="tabpanel" aria-labelledby="tab-materi-a" data-state="active">
+            <article class="materi-box panel">
+              <span class="materi-no">Materi 1</span>
+              <h3>HMSI</h3>
+              <p class="materi-speaker"><span>Narasumber</span>Nabil Nur Fauzan &amp; Syukri Mar'am, S.Kom.</p>
+              <p>Himpunan Mahasiswa Sistem Informasi (HMSI) adalah organisasi mahasiswa yang berdiri pada 23 Juli 2016. HMSI berfungsi sebagai wadah untuk berorganisasi dan mengembangkan potensi diri.</p>
+              <p>HMSI mendukung perkembangan mahasiswa melalui komunikasi, penyaluran aspirasi, informasi, dan berbagai kegiatan. Visi dan misinya yang inovatif dan adaptif menjadi arah agar mahasiswa Sistem Informasi mampu berkembang serta tanggap terhadap perubahan.</p>
+              <blockquote class="materi-quote"><span>Visi &amp; Misi HMSI</span>&ldquo;Mewujudkan mahasiswa Sistem Informasi MIPA yang inovatif dan adaptif.&rdquo;</blockquote>
+            </article>
+            <article class="materi-box panel">
+              <span class="materi-no">Materi 2</span>
+              <h3>Sistem Informasi</h3>
+              <p class="materi-speaker"><span>Narasumber</span>Devi Gusmita, S.Kom., M.Kom.</p>
+              <p>Sistem Informasi adalah ilmu yang memadukan tiga komponen penting, yaitu <strong>teknologi, manajemen, dan bisnis</strong>. Bidang ini memadukan teknologi dengan proses manajemen dan kebutuhan bisnis agar informasi dapat dimanfaatkan untuk mendukung kegiatan serta pengambilan keputusan.</p>
+              <p>Materi ini juga membahas cara berkomunikasi secara etis di lingkungan perkuliahan. Seorang mahasiswa perlu memilih kata yang sopan dan santun saat menyampaikan pesan, serta mengusahakan berkomunikasi pada jam kerja.</p>
+            </article>
+          </div>
+
+          <div class="materi-panel" id="panel-materi-b" role="tabpanel" aria-labelledby="tab-materi-b" data-state="below" inert>
+            <article class="materi-box panel">
+              <span class="materi-no">Materi 1</span>
+              <h3>Public Speaking</h3>
+              <p class="materi-speaker"><span>Narasumber</span>Irwansyah, S.Sos., CPSP</p>
+              <p>Public speaking adalah teknik untuk memengaruhi atau menyampaikan pesan kepada pendengar di depan khalayak ramai. Terdapat beberapa unsur penting:</p>
+              <ul class="skill-checklist">
+                <li>Penampilan yang rapi</li>
+                <li>Tata bahasa yang terstruktur</li>
+                <li>Kontak mata dengan pendengar</li>
+                <li>Gerak tubuh yang mendukung penyampaian</li>
+              </ul>
+              <p>Bagi mahasiswa di lingkungan akademik, ilmu public speaking sangat diperlukan, terutama saat presentasi, diskusi dalam organisasi, maupun kegiatan akademik lainnya. Karena itu, penting untuk mempersiapkan materi dan menerapkan unsur-unsur di atas agar komunikasi dengan pendengar berjalan dengan baik.</p>
+            </article>
+            <article class="materi-box panel">
+              <span class="materi-no">Materi 2</span>
+              <h3>Psikologis &amp; Mengenali Diri Sendiri</h3>
+              <p class="materi-speaker"><span>Narasumber</span>Fitri Fazrika Sari, M.Psi.</p>
+              <p>Bagi mahasiswa baru, menjaga kesehatan psikologis sangat penting. Perubahan budaya belajar dan tuntutan perkuliahan dapat menimbulkan tekanan atau stres. Untuk mengenal diri lebih dalam, materi ini memperkenalkan refleksi melalui Kompas Jiwa yang terdiri atas lima bagian:</p>
+              <ul class="skill-checklist">
+                <li><strong>Titik Balik</strong><span class="li-desc">Mengingat kembali peristiwa penting dalam hidup yang memengaruhi perubahan diri.</span></li>
+                <li><strong>Modal Awal</strong><span class="li-desc">Mengenali kemampuan, pengetahuan, dan hal-hal positif yang dimiliki sebagai bekal menghadapi kehidupan perkuliahan.</span></li>
+                <li><strong>Celah Pertumbuhan</strong><span class="li-desc">Mengenali kekurangan atau hambatan yang perlu diperbaiki agar menjadi pribadi yang lebih baik.</span></li>
+                <li><strong>Potensi Diri</strong><span class="li-desc">Menggali kemampuan dan potensi positif untuk dikembangkan di berbagai bidang.</span></li>
+                <li><strong>Arah Hidup</strong><span class="li-desc">Menentukan tujuan yang ingin dicapai sebagai <strong>kompas</strong> dalam perjalanan hidup ke depan.</span></li>
+              </ul>
+              <p>Dengan Kompas Jiwa, mahasiswa dapat menjadikannya bahan pembelajaran, mengukur kemampuan yang dimiliki, dan menentukan hal yang perlu ditingkatkan demi kelancaran kehidupan.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-notification" id="toast-notification" role="status" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span class="toast-message" id="toast-message">Teks berhasil disalin ke clipboard!</span>
+  </div>
+
+  <!-- Panah gulir -->
+  <div class="scroll-ctl">
+    <button type="button" class="scroll-btn" id="scroll-up" aria-label="Gulir ke atas" disabled>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <button type="button" class="scroll-btn down" id="scroll-down" aria-label="Gulir ke bawah" disabled>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- Pratinjau gambar -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar" aria-hidden="true">
+    <figure class="lightbox-card">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup gambar">✕</button>
+      <img id="lightbox-img" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Pemutar lagu (pojok kiri bawah)
+       CARA MENAMBAH LAGU:
+       1) Taruh file .mp3 di folder assets/
+       2) Tambah satu baris <li> di daftar bawah: data-src = lokasi file, teks = nama lagu yang tampil.
+       Kalau lagunya lebih dari satu, tombol lagu sebelumnya/berikutnya muncul otomatis. -->
+  <div class="music-player" id="music-player" role="group" aria-label="Pemutar lagu">
+    <div class="vinyl" aria-hidden="true"><i class="vinyl-label"></i></div>
+    <div class="mp-info">
+      <span class="mp-kicker" id="mp-state">Putar lagu</span>
+      <span class="mp-title" id="mp-title"><span>Judul Lagu</span></span>
+    </div>
+    <div class="mp-controls">
+      <button type="button" class="mp-btn" id="mp-prev" aria-label="Lagu sebelumnya" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button type="button" class="mp-btn mp-play" id="mp-play" aria-label="Putar lagu">
+        <svg class="ico-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="ico-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <button type="button" class="mp-btn" id="mp-next" aria-label="Lagu berikutnya" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+    </div>
+    <audio id="mp-audio" preload="none"></audio>
+    <ol id="mp-list" hidden>
+      <li data-src="assets/lagu-1.mp3">Hindia - Tarot</li>
+    </ol>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
